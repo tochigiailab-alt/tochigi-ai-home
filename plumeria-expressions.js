@@ -168,7 +168,7 @@
             if(thanks) {
               appendMessage('あなた：'+q);
               appendMessage('プルメリア：こちらこそ、ありがとうございます！またいつでもご相談ください。');
-              change('bow', 2400);
+            change('bow');
             } else {
               ask.call(window,q);
               change(/こんにちは|こんばんは|おはよう/.test(q) ? 'wave' : 'normal', 2000);
