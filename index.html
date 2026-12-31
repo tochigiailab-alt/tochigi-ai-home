@@ -15,5 +15,138 @@
   <a class="hotspot" href="https://tochigi-ai.jimdofree.com/サービス/lineスタンプ制作-販売/" target="_top" rel="noopener" aria-label="LINEスタンプ制作・販売の詳細を見る" title="LINEスタンプ制作・販売の詳細を見る" style="left:2%;top:61.9%;width:47.5%;height:16.5%"></a>
   <a class="hotspot" href="https://tochigi-ai.jimdofree.com/サービス/ai研究-導入支援/" target="_top" rel="noopener" aria-label="AI研究・導入支援の詳細を見る" title="AI研究・導入支援の詳細を見る" style="left:50.5%;top:61.9%;width:47.6%;height:16.5%"></a>
   <a class="hotspot" href="https://tochigi-ai.jimdofree.com/お問い合わせ/" target="_top" rel="noopener" aria-label="その他のご相談の詳細を見る" title="その他のご相談の詳細を見る" style="left:62%;top:80.7%;width:35%;height:19%"></a>
-</main></body></html>
+</main>
+<style>
+#plumeria-launch {
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  z-index:9999;
+  width:230px;
+  max-width:90vw;
+  background:#fff;
+  border:1px solid #cce5df;
+  border-radius:20px;
+  padding:8px;
+  box-shadow:0 4px 20px #0002;
+  cursor:pointer;
+  color:#176c65;
+  font-weight:bold;
+}
+#plumeria-launch img {
+  width:210px;
+  max-width:100%;
+  height:auto;
+  display:block;
+  margin:auto;
+  animation:plumeria-float 3s ease-in-out infinite;
+}
+@keyframes plumeria-float {
+  50% {transform:translateY(-6px);}
+}
+#plumeria-panel {
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  width:360px;
+  max-width:calc(100vw - 30px);
+  max-height:90vh;
+  overflow:auto;
+  z-index:10000;
+  background:white;
+  border-radius:20px;
+  box-shadow:0 5px 30px #0003;
+  padding:18px;
+  color:#174b48;
+  font-family:sans-serif;
+}
+#plumeria-panel button {
+  cursor:pointer;
+  padding:8px;
+  border:0;
+  border-radius:8px;
+  background:#e5f3f0;
+  color:#174b48;
+  margin:3px;
+}
+#plumeria-messages {
+  max-height:180px;
+  overflow:auto;
+  font-size:14px;
+}
+#plumeria-question {
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+}
+@media(prefers-reduced-motion:reduce){
+  #plumeria-launch img {animation:none;}
+}
+</style>
+
+<button id="plumeria-launch" type="button"
+onclick="document.getElementById('plumeria-panel').hidden=false">
+  <img src="./plumeria.png" alt="プルメリア">
+  <small>とちぎ人工知能研究所<br>
+  公式AIマスコットキャラクター</small>
+  <br>🌸 プルメリアに相談
+</button>
+
+<section id="plumeria-panel" hidden>
+  <button type="button" style="float:right"
+  onclick="document.getElementById('plumeria-panel').hidden=true">×</button>
+
+  <h3>🌸 プルメリア相談室</h3>
+  <small>とちぎ人工知能研究所<br>
+  公式AIマスコットキャラクター</small>
+
+  <div id="plumeria-messages" aria-live="polite">
+    <p>こんにちは！プルメリアです。
+    皆さまを優しくご案内します。
+    何かお困りですか？</p>
+  </div>
+
+  <button onclick="plumeriaAsk('事業内容')">事業内容</button>
+  <button onclick="plumeriaAsk('AI講習')">AI講習</button>
+  <button onclick="plumeriaAsk('動画制作')">動画制作</button>
+  <button onclick="plumeriaAsk('料金')">料金</button>
+
+  <form onsubmit="event.preventDefault();plumeriaAsk(document.getElementById('plumeria-question').value);this.reset();">
+    <input id="plumeria-question"
+    placeholder="お気軽にご相談ください"
+    aria-label="質問" required>
+    <button type="submit">送信</button>
+  </form>
+
+  <a href="https://tochigi-ai.jimdofree.com/お問い合わせ/" target="_blank" rel="noopener">
+  お問い合わせはこちら</a>
+
+  <p><small>試作版・定型案内です。
+  個人情報は入力しないでください。</small></p>
+</section>
+
+<script>
+function plumeriaAsk(q){
+  if(!q.trim())return;
+  let a='詳しくは研究所のお問い合わせページからご相談ください。';
+  if(/事業|サービス/.test(q))
+    a='AI教育・講習、教育相談、AI動画制作、広告・広報、教材開発などを行っています。';
+  else if(/講習|教育|教材|学習/.test(q))
+    a='初心者の方にも優しく、AIの学び方をご案内します。';
+  else if(/動画|広告|広報/.test(q))
+    a='対話を大切にしながら、ご希望に合わせた動画制作をご提案します。';
+  else if(/料金|費用|価格|見積/.test(q))
+    a='ご依頼の内容に合わせてご案内いたします。お気軽にお問い合わせください。';
+  else if(/こんにちは|こんばんは|おはよう/.test(q))
+    a='こんにちは！プルメリアです。お会いできてうれしいです！';
+  const m=document.getElementById('plumeria-messages');
+  for(const t of ['あなた：'+q,'プルメリア：'+a]){
+    const p=document.createElement('p');
+    p.textContent=t;
+    m.appendChild(p);
+  }
+  m.scrollTop=m.scrollHeight;
+}
+</script>
+</body></html>
 2023
