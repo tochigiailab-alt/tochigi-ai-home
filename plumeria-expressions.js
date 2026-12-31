@@ -12,7 +12,7 @@
     launch.dataset.plumeriaExpressions = 'ready';
 
     const src = originalImg.src;
-    const sprite = new URL('./plumeria-poses.png', document.baseURI).href;
+    const sprite = new URL('./plumeria-poses%20(1).png', document.baseURI).href;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const style = document.createElement('style');
